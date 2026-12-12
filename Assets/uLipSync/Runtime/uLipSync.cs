@@ -38,9 +38,10 @@ public class uLipSync : MonoBehaviour
     public NativeArray<float> mfcc => _mfccForOther;
     public LipSyncInfo result { get; private set; } = new LipSyncInfo();
     
-#if UNITY_WEBGL
     public bool autoAudioSyncOnWebGL = true;
     [Range(-0.1f, 0.3f)] public float audioSyncOffsetTime = 0f;
+
+#if UNITY_WEBGL
     #if !UNITY_EDITOR
     float[] _audioBuffer = null;
     #endif
